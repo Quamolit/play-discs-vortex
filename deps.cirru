@@ -1,4 +1,4 @@
 
-{} (:calcit-version |0.53.0)
+{} (:calcit-version |0.60.1)
   :version |0.0.2
   :dependencies $ {} (|Quamolit/quamolit |0.0.25)
