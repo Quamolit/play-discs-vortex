@@ -25,10 +25,10 @@ jobs:
       with:
         node-version: 24
     - run: corepack enable
-    - uses: calcit-lang/setup-calcit@v1.5.1
+    - uses: calcit-lang/setup-calcit@v1.5.2
       with:
         tools: calcit,caps
-        caps-version: "0.1.1"
+        caps-version: "0.1.2"
         deps-file: deps.cirru
 
     - name: "compiles to js"
