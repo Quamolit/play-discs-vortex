@@ -1,7 +1,6 @@
 import * as app from "./target/js/app/app.main.mjs";
-import { init_tags, to_js_data } from "./target/js/app/calcit.core.mjs";
+import { to_js_data } from "./target/js/app/calcit.core.mjs";
 
-const tags = init_tags(["segments", "seed", "generation"]);
 app.main_$x_();
 
 const canvas = document.querySelector("#app");
@@ -40,7 +39,7 @@ function render() {
   context.fillRect(0, 0, width, height);
   const scene = app.sample(model, time, width, height);
   app.draw_$x_(context, scene, canvas.width, canvas.height, dpr);
-  status.textContent = `${model.get(tags.segments).len()} 段 · ${time.toFixed(2)} s · seed ${model.get(tags.seed)}`;
+  status.textContent = `${model.segments.length} 段 · ${time.toFixed(2)} s · seed ${model.seed}`;
   play.textContent = playing ? "暂停" : "播放";
   return scene;
 }
@@ -113,9 +112,9 @@ window.vortex = {
   snapshot: () => ({
     time,
     playing,
-    generation: model.get(tags.generation),
-    seed: model.get(tags.seed),
-    segments: model.get(tags.segments).len(),
+    generation: model.generation,
+    seed: model.seed,
+    segments: model.segments.length,
   }),
   generate,
   inspect: () => to_js_data(model),
